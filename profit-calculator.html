@@ -1,0 +1,269 @@
+<title>حاسبة أرباح المحفظة</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Readex+Pro:wght@500;600;700&display=swap">
+<style>
+/* Layout: one column — portfolio settings band, then the per-person calculator, then the partners ledger */
+:root {
+  --bg: #f3f5f2;
+  --surface: #ffffff;
+  --fg: #17231d;
+  --muted: #5c6b63;
+  --line: #d9e0db;
+  --accent: #0f6b4f;
+  --accent-soft: #e2f0ea;
+  --gain: #0f7a4a;
+  --loss: #b3372b;
+  --font-display: "Readex Pro", "IBM Plex Sans Arabic", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans Arabic", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #101713; --surface: #18221c; --fg: #e6ede8; --muted: #9aaba1; --line: #2b3a31;
+    --accent: #4cc493; --accent-soft: #1c3329; --gain: #4cc493; --loss: #f07a6c; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #101713; --surface: #18221c; --fg: #e6ede8; --muted: #9aaba1; --line: #2b3a31;
+  --accent: #4cc493; --accent-soft: #1c3329; --gain: #4cc493; --loss: #f07a6c; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 28px 48px;
+}
+.wrap { max-width: 760px; margin: 0 auto; display: grid; gap: 22px; }
+h1, h2 { font-family: var(--font-display); margin: 0; text-wrap: balance; }
+h1 { font-size: 1.7rem; }
+h2 { font-size: 1.15rem; }
+.sub { color: var(--muted); margin: 4px 0 0; }
+.num { font-variant-numeric: tabular-nums; direction: ltr; unicode-bidi: isolate; }
+section { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 20px; display: grid; gap: 16px; min-width: 0; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; }
+label { display: grid; gap: 6px; font-weight: 500; font-size: .92rem; }
+label small { color: var(--muted); font-weight: 400; }
+input {
+  font: inherit; font-size: 1.05rem; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px;
+  background: var(--bg); color: var(--fg); width: 100%; min-width: 0;
+}
+input.money { direction: ltr; text-align: right; font-variant-numeric: tabular-nums; }
+input:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; width: fit-content; }
+.seg button { font: inherit; font-size: .9rem; border: 0; background: transparent; color: var(--muted); padding: 7px 14px; cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--accent); color: var(--surface); }
+.summary { display: flex; flex-wrap: wrap; gap: 8px 22px; color: var(--muted); font-size: .92rem; }
+.summary b { color: var(--fg); font-weight: 600; }
+.result { background: var(--accent-soft); border-radius: 12px; padding: 18px; display: grid; gap: 14px; }
+.result .big { font-family: var(--font-display); font-size: 2.2rem; font-weight: 700; line-height: 1.1; }
+.result .row { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+.stat span { display: block; color: var(--muted); font-size: .85rem; }
+.stat strong { font-size: 1.2rem; font-weight: 600; }
+.gain { color: var(--gain); }
+.loss { color: var(--loss); }
+.note { color: var(--muted); font-size: .85rem; margin: 0; }
+.table-scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: .95rem; min-width: 560px; }
+th, td { padding: 8px 6px; border-bottom: 1px solid var(--line); text-align: right; }
+th { color: var(--muted); font-weight: 500; font-size: .82rem; }
+td input { font-size: .95rem; padding: 6px 8px; }
+tfoot td { font-weight: 600; border-bottom: 0; }
+.btn { font: inherit; border: 1px solid var(--accent); color: var(--accent); background: transparent; border-radius: 10px; padding: 8px 14px; cursor: pointer; width: fit-content; }
+.btn:hover { background: var(--accent-soft); }
+.del { border: 0; background: transparent; color: var(--muted); cursor: pointer; font-size: 1.1rem; padding: 4px 8px; }
+.del:hover { color: var(--loss); }
+.warn { color: var(--loss); font-size: .88rem; margin: 0; }
+.ok { color: var(--gain); font-size: .88rem; margin: 0; }
+</style>
+
+<div class="wrap" dir="rtl" lang="ar">
+  <header>
+    <h1>حاسبة أرباح المحفظة</h1>
+    <p class="sub">اكتب راس مال الشخص، والصفحة تحسب نسبته من المحفظة وكم ربحه.</p>
+  </header>
+
+  <section aria-labelledby="pf-h">
+    <h2 id="pf-h">بيانات المحفظة</h2>
+    <div class="grid">
+      <label for="capital">راس مال المحفظة الكلي
+        <input id="capital" class="money" inputmode="decimal" value="48600">
+      </label>
+      <div style="display:grid;gap:6px">
+        <div class="seg" role="group" aria-label="طريقة إدخال الربح">
+          <button type="button" id="mode-value" aria-pressed="true">قيمة المحفظة الحين</button>
+          <button type="button" id="mode-profit" aria-pressed="false">الربح الكلي</button>
+        </div>
+        <input id="pfInput" class="money" inputmode="decimal" aria-label="قيمة المحفظة الحين" value="52000">
+      </div>
+      <label for="fee">نسبة الإدارة من الربح (%)
+        <input id="fee" class="money" inputmode="decimal" value="0">
+        <small>اتركها 0 إذا ما فيه نسبة</small>
+      </label>
+    </div>
+    <div class="summary" id="pfSummary"></div>
+  </section>
+
+  <section aria-labelledby="calc-h">
+    <h2 id="calc-h">احسب ربح شخص</h2>
+    <label for="person">راس مال الشخص
+      <input id="person" class="money" inputmode="decimal" value="5000" autofocus>
+    </label>
+    <div class="result" aria-live="polite">
+      <div class="stat">
+        <span>ربحه</span>
+        <div class="big num" id="rProfit">—</div>
+      </div>
+      <div class="row">
+        <div class="stat"><span>نسبته من المحفظة</span><strong class="num" id="rShare">—</strong></div>
+        <div class="stat"><span>المبلغ الكلي له (راس المال + الربح)</span><strong class="num" id="rTotal">—</strong></div>
+        <div class="stat"><span>نسبة الربح</span><strong class="num" id="rPct">—</strong></div>
+      </div>
+    </div>
+    <p class="note">الأرقام المكتوبة مبدئيًا (52,000 و 5,000) مثال فقط. غيّرها بأرقامك.</p>
+  </section>
+
+  <section aria-labelledby="list-h">
+    <h2 id="list-h">قائمة الشركاء</h2>
+    <p class="note">أضف كل شخص وراس ماله، وتنحسب أرباح الكل مرة وحدة. القائمة تنحفظ في جهازك بس.</p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>الاسم</th><th>راس المال</th><th>النسبة</th><th>الربح</th><th>المجموع</th><th></th></tr></thead>
+        <tbody id="rows"></tbody>
+        <tfoot><tr><td>المجموع</td><td class="num" id="fCap"></td><td class="num" id="fShare"></td><td class="num" id="fProfit"></td><td class="num" id="fTotal"></td><td></td></tr></tfoot>
+      </table>
+    </div>
+    <p id="check" class="note"></p>
+    <button type="button" class="btn" id="add">+ أضف شخص</button>
+  </section>
+</div>
+
+<script>
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const fmt = (n, d = 2) => Number.isFinite(n) ? n.toLocaleString("en-US", { minimumFractionDigits: 0, maximumFractionDigits: d }) : "—";
+  const signed = (n) => (n > 0 ? "+" : n < 0 ? "−" : "") + fmt(Math.abs(n));
+  const parse = (v) => { const n = parseFloat(String(v).replace(/[,\s]/g, "").replace(/[٠-٩]/g, (c) => "٠١٢٣٤٥٦٧٨٩".indexOf(c))); return Number.isFinite(n) ? n : 0; };
+  const store = { get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
+
+  let mode = "value";
+  let partners = [];
+  const saved = store.get("pf-state");
+  if (saved) {
+    if (saved.capital != null) $("capital").value = saved.capital;
+    if (saved.pf != null) $("pfInput").value = saved.pf;
+    if (saved.fee != null) $("fee").value = saved.fee;
+    if (saved.mode) mode = saved.mode;
+    if (Array.isArray(saved.partners)) partners = saved.partners;
+  }
+
+  function setMode(m) {
+    mode = m;
+    $("mode-value").setAttribute("aria-pressed", m === "value");
+    $("mode-profit").setAttribute("aria-pressed", m === "profit");
+    $("pfInput").setAttribute("aria-label", m === "value" ? "قيمة المحفظة الحين" : "الربح الكلي");
+  }
+
+  function totals() {
+    const capital = parse($("capital").value);
+    const pf = parse($("pfInput").value);
+    const gross = mode === "value" ? pf - capital : pf;
+    const feePct = Math.min(Math.max(parse($("fee").value), 0), 100);
+    const fee = gross > 0 ? gross * feePct / 100 : 0;
+    const net = gross - fee;
+    return { capital, gross, fee, net, feePct };
+  }
+
+  function forPerson(amount, t) {
+    if (t.capital <= 0) return null;
+    const share = amount / t.capital;
+    const profit = t.net * share;
+    return { share, profit, total: amount + profit, pct: amount > 0 ? profit / amount : 0 };
+  }
+
+  const cls = (el, n) => { el.classList.toggle("gain", n > 0); el.classList.toggle("loss", n < 0); };
+
+  function render() {
+    const t = totals();
+    const s = $("pfSummary");
+    s.innerHTML = "";
+    const parts = [
+      [t.gross >= 0 ? "الربح الكلي" : "الخسارة الكلية", fmt(Math.abs(t.gross))],
+      ["نسبة الربح", fmt(t.capital ? t.gross / t.capital * 100 : 0) + "%"],
+    ];
+    if (t.fee > 0) parts.push(["نسبة الإدارة", fmt(t.fee)], ["الربح الصافي للشركاء", fmt(t.net)]);
+    parts.forEach(([k, v]) => { const d = document.createElement("div"); d.textContent = k + ": "; const b = document.createElement("b"); b.className = "num"; b.textContent = v; d.appendChild(b); s.appendChild(d); });
+
+    const r = forPerson(parse($("person").value), t);
+    if (r) {
+      $("rProfit").textContent = signed(r.profit); cls($("rProfit"), r.profit);
+      $("rShare").textContent = fmt(r.share * 100, 3) + "%";
+      $("rTotal").textContent = fmt(r.total);
+      $("rPct").textContent = signed(r.pct * 100) + "%"; cls($("rPct"), r.pct);
+    } else {
+      ["rProfit", "rShare", "rTotal", "rPct"].forEach((id) => $(id).textContent = "—");
+    }
+
+    let sumCap = 0;
+    partners.forEach((p, i) => {
+      const tr = $("rows").children[i];
+      const x = forPerson(parse(p.cap), t);
+      sumCap += parse(p.cap);
+      tr.querySelector(".c-share").textContent = x ? fmt(x.share * 100, 3) + "%" : "—";
+      const pe = tr.querySelector(".c-profit"); pe.textContent = x ? signed(x.profit) : "—"; if (x) cls(pe, x.profit);
+      tr.querySelector(".c-total").textContent = x ? fmt(x.total) : "—";
+    });
+    const ft = forPerson(sumCap, t);
+    $("fCap").textContent = fmt(sumCap);
+    $("fShare").textContent = ft ? fmt(ft.share * 100, 3) + "%" : "—";
+    $("fProfit").textContent = ft ? signed(ft.profit) : "—";
+    $("fTotal").textContent = ft ? fmt(ft.total) : "—";
+
+    const check = $("check");
+    const diff = t.capital - sumCap;
+    if (!partners.length) { check.className = "note"; check.textContent = ""; }
+    else if (Math.abs(diff) < 0.005) { check.className = "ok"; check.textContent = "مجموع رؤوس الأموال يساوي راس مال المحفظة."; }
+    else if (diff > 0) { check.className = "warn"; check.textContent = "باقي " + fmt(diff) + " من راس مال المحفظة ما انضاف لأحد."; }
+    else { check.className = "warn"; check.textContent = "مجموع رؤوس الأموال أكثر من راس مال المحفظة بـ " + fmt(-diff) + "."; }
+
+    store.set("pf-state", { capital: $("capital").value, pf: $("pfInput").value, fee: $("fee").value, mode, partners });
+  }
+
+  function buildRows() {
+    const tb = $("rows");
+    tb.innerHTML = "";
+    partners.forEach((p, i) => {
+      const tr = document.createElement("tr");
+      tr.innerHTML = '<td><input id="pn' + i + '" aria-label="الاسم"></td>' +
+        '<td><input id="pc' + i + '" class="money" inputmode="decimal" aria-label="راس المال"></td>' +
+        '<td class="num c-share"></td><td class="num c-profit"></td><td class="num c-total"></td>' +
+        '<td><button type="button" class="del" aria-label="احذف">×</button></td>';
+      const n = tr.querySelector("#pn" + i), c = tr.querySelector("#pc" + i);
+      n.value = p.name || ""; c.value = p.cap || "";
+      n.addEventListener("input", () => { p.name = n.value; render(); });
+      c.addEventListener("input", () => { p.cap = c.value; render(); });
+      tr.querySelector(".del").addEventListener("click", () => { partners.splice(i, 1); buildRows(); render(); });
+      tb.appendChild(tr);
+    });
+  }
+
+  $("add").addEventListener("click", () => {
+    partners.push({ name: "", cap: "" });
+    buildRows(); render();
+    const inp = $("pn" + (partners.length - 1)); if (inp) inp.focus();
+  });
+  $("mode-value").addEventListener("click", () => {
+    if (mode === "value") return;
+    const t = totals(); setMode("value"); $("pfInput").value = +(t.capital + t.gross).toFixed(2); render();
+  });
+  $("mode-profit").addEventListener("click", () => {
+    if (mode === "profit") return;
+    const t = totals(); setMode("profit"); $("pfInput").value = +t.gross.toFixed(2); render();
+  });
+  ["capital", "pfInput", "fee", "person"].forEach((id) => $(id).addEventListener("input", render));
+
+  setMode(mode);
+  buildRows();
+  render();
+})();
+</script>
