@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ar" dir="ltr">
+<head>
+<meta charset="utf-8">
+<style>
+@font-face{font-family:Cairo;font-weight:400;src:url(assets/cairo-arabic-400-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:Cairo;font-weight:700;src:url(assets/cairo-arabic-700-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:Cairo;font-weight:900;src:url(assets/cairo-arabic-900-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:Cairo;font-weight:400;src:url(assets/cairo-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+2022}
+@font-face{font-family:Cairo;font-weight:700;src:url(assets/cairo-latin-700-normal.woff2);unicode-range:U+0000-00FF,U+2022}
+@font-face{font-family:Cairo;font-weight:900;src:url(assets/cairo-latin-900-normal.woff2);unicode-range:U+0000-00FF,U+2022}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:transparent;font-family:Cairo,sans-serif;color:#fff}
+.abs{position:absolute}
+.full{position:absolute;inset:0;overflow:hidden}
+.gold{background:linear-gradient(180deg,#fff1b8 0%,#f2cf62 40%,#c9971f 75%,#f5d77a 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.dark{background:radial-gradient(1100px 900px at 50% 40%,#2a2108 0%,#120e04 45%,#050403 100%)}
+.cap{position:absolute;left:0;right:0;text-align:center;direction:rtl}
+.glow{position:absolute;left:50%;top:50%;width:900px;height:900px;margin:-450px 0 0 -450px;border-radius:50%;background:radial-gradient(circle,rgba(242,207,98,.35),rgba(242,207,98,0) 65%)}
+.sweep{position:absolute;top:-20%;width:380px;height:140%;background:linear-gradient(90deg,transparent,rgba(255,230,150,.22),transparent);transform:rotate(18deg)}
+.frame{position:absolute;left:167px;top:200px;width:746px;height:1500px;border:5px solid #e3b94a;border-radius:6px;box-shadow:0 0 0 2px rgba(0,0,0,.6),0 0 60px rgba(242,207,98,.45)}
+.chip{display:inline-flex;align-items:center;gap:16px;padding:10px 34px;border-radius:999px;background:rgba(10,8,3,.82);border:2px solid #e3b94a;font-weight:700;font-size:40px;color:#f5d77a}
+.dot{width:20px;height:20px;border-radius:50%;background:#f2cf62;box-shadow:0 0 18px #f2cf62}
+.banner{display:inline-block;padding:22px 50px;border-radius:28px;background:linear-gradient(90deg,rgba(18,14,4,.94),rgba(40,30,8,.94));border:3px solid #e3b94a;box-shadow:0 20px 60px rgba(0,0,0,.6);font-weight:900;font-size:62px;line-height:1.35}
+.cta{display:inline-block;padding:28px 100px;border-radius:999px;background:linear-gradient(180deg,#ffe48a,#d9a72a);color:#1a1203;font-weight:900;font-size:74px;box-shadow:0 20px 70px rgba(242,207,98,.5)}
+.disc{direction:rtl;position:absolute;left:0;right:0;bottom:26px;text-align:center;font-size:27px;color:rgba(255,255,255,.75);font-weight:400;text-shadow:0 2px 8px #000}
+.line{height:6px;margin:0 auto;border-radius:3px;background:linear-gradient(90deg,#c9971f,#fff1b8,#c9971f)}
+</style>
+</head>
+<body>
+  <!-- montage chrome -->
+  <div id="mont" class="full">
+    <div class="frame" id="frame"></div>
+    <div class="cap" id="chip" style="top:70px"><span class="chip"><span class="dot" id="dot"></span>XAUUSD • الذهب • M5</span></div>
+    <div class="cap" id="cap" style="top:1560px"><span class="banner"><span class="gold" id="captxt"></span></span></div>
+  </div>
+
+  <!-- intro -->
+  <div id="intro" class="full dark">
+    <div class="glow" id="iglow"></div>
+    <div class="sweep" id="isweep"></div>
+    <div class="cap" id="i1" style="top:560px"><div class="gold" style="font-weight:900;font-size:250px;line-height:1.2">الذهب</div></div>
+    <div class="cap" id="i2" style="top:900px"><div style="font-weight:900;font-size:64px;letter-spacing:14px;color:#f5d77a;direction:ltr">XAUUSD</div></div>
+    <div class="cap" id="i3" style="top:1050px"><div class="line" id="iline" style="width:0"></div><div style="font-weight:700;font-size:66px;margin-top:34px">إشارات تداول يومية</div></div>
+  </div>
+
+  <!-- outro -->
+  <div id="outro" class="full dark">
+    <div class="glow" id="oglow"></div>
+    <div class="sweep" id="osweep"></div>
+    <div class="cap" id="o1" style="top:470px"><div style="font-weight:900;font-size:96px;line-height:1.3">تداول الذهب<br><span class="gold">بخطة واضحة</span></div></div>
+    <div class="cap" id="o2" style="top:850px"><div style="font-weight:700;font-size:52px;color:#e8dcc0;line-height:1.6">دخول • أهداف • وقف خسارة</div></div>
+    <div class="cap" id="o3" style="top:1080px"><span class="cta">انضم الآن</span></div>
+    <div class="cap" id="o4" style="top:1310px"><div style="font-weight:400;font-size:46px;color:#f5d77a">تواصل معنا للاشتراك</div></div>
+  </div>
+
+  <div class="disc" id="disc">التداول ينطوي على مخاطر عالية • النتائج السابقة لا تضمن النتائج المستقبلية</div>
+
+<script>
+const IN=3.5, MON=30.97, OUT=IN+MON, DUR=OUT+6;
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const p=(t,a,b)=>clamp((t-a)/(b-a));
+const eo=x=>1-Math.pow(1-x,3);
+const eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const back=x=>{const c=1.6;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const $=id=>document.getElementById(id);
+function rise(el,t,a,d=.6,dist=60){const k=eo(p(t,a,a+d));el.style.opacity=k;el.style.transform=`translateY(${(1-k)*dist}px)`;}
+const CAPS=[[IN,IN+9,'إشارات دخول واضحة على الذهب'],[IN+9,IN+17,'نقطة دخول • أهداف • وقف خسارة'],[IN+17,IN+26,'تنفيذ مباشر على منصة التداول'],[IN+26,OUT,'متابعة لحظية لكل صفقة']];
+window.DUR=DUR;
+window.render=function(t){
+  // intro
+  $('intro').style.opacity=1-p(t,IN-.4,IN+.2);
+  let k=back(p(t,.1,1.1));
+  $('i1').style.opacity=clamp(k);$('i1').style.transform=`scale(${.7+.3*k})`;
+  rise($('i2'),t,.8);rise($('i3'),t,1.2);
+  $('iline').style.width=(380*eo(p(t,1.3,2.3)))+'px';
+  $('isweep').style.left=(-450+2100*eio(p(t,.9,3)))+'px';
+  $('iglow').style.transform=`scale(${.8+.25*Math.sin(t*2)})`;
+  // montage chrome
+  const m=p(t,IN-.2,IN+.4)*(1-p(t,OUT-.3,OUT+.3));
+  $('mont').style.opacity=m;
+  $('frame').style.transform=`scale(${1+.02*(1-eo(p(t,IN,IN+.8)))})`;
+  $('dot').style.opacity=.45+.55*(.5+.5*Math.sin(t*6));
+  let cur=CAPS.find(c=>t>=c[0]&&t<c[1])||CAPS[CAPS.length-1];
+  $('captxt').textContent=cur[2];
+  const ci=eo(p(t,cur[0]+.15,cur[0]+.65)), co=p(t,cur[1]-.3,cur[1]);
+  $('cap').style.opacity=ci*(1-co);
+  $('cap').style.transform=`translateY(${(1-ci)*50}px) scale(${.92+.08*ci})`;
+  // outro
+  $('outro').style.opacity=p(t,OUT-.3,OUT+.3);
+  rise($('o1'),t,OUT+.3);rise($('o2'),t,OUT+.9);
+  let c=back(p(t,OUT+1.4,OUT+2.3));
+  $('o3').style.opacity=clamp(c);
+  $('o3').style.transform=`scale(${(.6+.4*c)*(1+.035*Math.sin((t-OUT)*5)*(t>OUT+2.3))})`;
+  rise($('o4'),t,OUT+2.1);
+  $('osweep').style.left=(-450+2100*eio(p(t,OUT+2.4,OUT+4.4)))+'px';
+  $('oglow').style.transform=`scale(${.8+.25*Math.sin(t*2)})`;
+};
+render(0);
+</script>
+</body>
+</html>
