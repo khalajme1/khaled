@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="ar" dir="ltr">
+<head>
+<meta charset="utf-8">
+<style>
+@font-face{font-family:Cairo;font-weight:400;src:url(assets/cairo-arabic-400-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:Cairo;font-weight:700;src:url(assets/cairo-arabic-700-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:Cairo;font-weight:900;src:url(assets/cairo-arabic-900-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:Cairo;font-weight:400;src:url(assets/cairo-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+2022}
+@font-face{font-family:Cairo;font-weight:700;src:url(assets/cairo-latin-700-normal.woff2);unicode-range:U+0000-00FF,U+2022}
+@font-face{font-family:Cairo;font-weight:900;src:url(assets/cairo-latin-900-normal.woff2);unicode-range:U+0000-00FF,U+2022}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#070604;font-family:Cairo,sans-serif;color:#fff}
+.full{position:absolute;inset:0;overflow:hidden}
+.rtl{direction:rtl}
+.gold{background:linear-gradient(180deg,#fff1b8 0%,#f2cf62 40%,#c9971f 75%,#f5d77a 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.green{color:#3ff0b4}
+.dark{background:radial-gradient(1100px 900px at 50% 40%,#2a2108 0%,#120e04 45%,#050403 100%)}
+#cam{position:absolute;left:0;top:0;width:576px;height:1280px;transform-origin:0 0}
+#cam img{width:576px;height:1280px;display:block}
+#dim{position:absolute;inset:0;background:#000;opacity:0}
+.hl{position:absolute;border:5px solid #3ff0b4;border-radius:14px;box-shadow:0 0 50px rgba(63,240,180,.85);opacity:0}
+.tag{position:absolute;direction:rtl;unicode-bidi:plaintext;white-space:nowrap;padding:8px 28px;border-radius:999px;font-weight:900;font-size:44px;color:#04221b;background:linear-gradient(180deg,#8ff7d6,#1fb08f);box-shadow:0 10px 30px rgba(0,0,0,.6);opacity:0}
+.panel{position:absolute;left:0;right:0;bottom:0;height:560px;background:linear-gradient(180deg,rgba(7,6,4,0),rgba(7,6,4,.93) 26%,#070604 60%)}
+.cap{position:absolute;left:50px;right:50px;bottom:130px;direction:rtl;text-align:center;opacity:0}
+.ct{font-weight:900;font-size:70px;line-height:1.3}
+.cs{unicode-bidi:plaintext;font-weight:700;font-size:46px;line-height:1.45;color:#e8dcc0;margin-top:8px}
+.top{position:absolute;top:60px;left:0;right:0;text-align:center;direction:rtl}
+.chip{display:inline-flex;align-items:center;gap:16px;padding:10px 34px;border-radius:999px;background:rgba(10,8,3,.85);border:2px solid #e3b94a;font-weight:700;font-size:38px;color:#f5d77a}
+.dot{width:20px;height:20px;border-radius:50%;background:#3ff0b4;box-shadow:0 0 18px #3ff0b4}
+.big{position:absolute;left:0;right:0;text-align:center;font-weight:900;direction:ltr;opacity:0}
+.cta{display:inline-block;padding:28px 100px;border-radius:999px;background:linear-gradient(180deg,#ffe48a,#d9a72a);color:#1a1203;font-weight:900;font-size:76px;box-shadow:0 20px 70px rgba(242,207,98,.5)}
+.disc{position:absolute;left:0;right:0;bottom:30px;text-align:center;direction:rtl;font-size:27px;color:rgba(255,255,255,.72)}
+.line{height:6px;margin:0 auto;border-radius:3px;background:linear-gradient(90deg,#c9971f,#fff1b8,#c9971f)}
+.sweep{position:absolute;top:-20%;width:380px;height:140%;background:linear-gradient(90deg,transparent,rgba(255,230,150,.22),transparent);transform:rotate(18deg)}
+#flash{position:absolute;inset:0;background:#fff;opacity:0}
+</style>
+</head>
+<body>
+<div id="chart" class="full">
+  <div id="cam"><img id="img" src="assets/win.png"><div style="position:absolute;left:0;top:0;width:576px;height:56px;background:#000"></div></div>
+  <div id="dim"></div>
+  <div class="hl" id="hl0"></div><div class="hl" id="hl1"></div>
+  <div class="tag" id="tg0"></div><div class="tag" id="tg1"></div>
+  <div class="big gold" id="pct" style="top:300px;font-size:300px;line-height:1"></div>
+  <div class="top"><span class="chip"><span class="dot" id="dot"></span>نتائج مؤشر Q877 • الذهب</span></div>
+  <div class="panel"></div>
+  <div class="cap" id="cap"><div class="ct" id="capT"></div><div class="cs" id="capS"></div></div>
+</div>
+
+<div id="intro" class="full dark">
+  <div class="sweep" id="isweep"></div>
+  <div class="rtl" id="i1" style="position:absolute;left:0;right:0;top:520px;text-align:center">
+    <div style="font-weight:900;font-size:150px;line-height:1.2">٤ من ٥</div>
+    <div style="font-weight:900;font-size:120px;line-height:1.3"><span class="gold">صفقات رابحة</span> ✅</div>
+  </div>
+  <div class="rtl" id="i2" style="position:absolute;left:0;right:0;top:1000px;text-align:center">
+    <div class="line" id="iline" style="width:0;margin-bottom:34px"></div>
+    <div style="font-weight:700;font-size:56px;color:#e8dcc0">مؤشر Q877 على الذهب</div>
+  </div>
+</div>
+
+<div id="outro" class="full dark">
+  <div class="sweep" id="osweep"></div>
+  <div class="rtl" id="o1" style="position:absolute;left:0;right:0;top:440px;text-align:center"><div style="font-weight:900;font-size:98px;line-height:1.3">إشارات الذهب<br><span class="gold">مع مؤشر Q877</span></div></div>
+  <div class="rtl" id="o2" style="position:absolute;left:0;right:0;top:830px;text-align:center"><div style="font-weight:700;font-size:50px;color:#e8dcc0">دخول • أهداف • وقف خسارة</div></div>
+  <div class="rtl" id="o3" style="position:absolute;left:0;right:0;top:1060px;text-align:center"><span class="cta">انضم الآن</span></div>
+  <div class="rtl" id="o4" style="position:absolute;left:0;right:0;top:1290px;text-align:center"><div style="font-size:46px;color:#f5d77a">تواصل معنا للاشتراك</div></div>
+</div>
+
+<div id="flash"></div>
+<div class="disc">نتائج يوم واحد ولا تضمن نتائج مستقبلية • التداول ينطوي على مخاطر عالية</div>
+
+<script>
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const p=(t,a,b)=>clamp((t-a)/(b-a));
+const eo=x=>1-Math.pow(1-x,3);
+const eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const back=x=>{const c=1.6;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const $=id=>document.getElementById(id);
+function rise(el,t,a,d=.6,dist=50){const k=eo(p(t,a,a+d));el.style.opacity=k;el.style.transform=`translateY(${(1-k)*dist}px)`;}
+const VIEW_CY=820;
+// Scenes on the chart layer. cam: [localTime,cx,cy,zoom]; beats: [t0,t1,title,sub,[[rect,tag]...]]
+const SC=[
+ {a:3.5,b:7.5,seq:true,cam:[[0,290,560,1.9],[4,290,470,2.3]],
+  beats:[[0.2,4,'المؤشر يلقط حركة الذهب','إشارة… والسعر يمشي بقوة',[]]]},
+ {a:7.5,b:13.5,src:'assets/win.png',cam:[[0,200,480,2.4],[2.6,200,480,2.6],[3.4,420,660,2.4],[6,420,680,2.5]],
+  beats:[[0.3,3,'إشارة بيع 3778.76','وطلعت ✅ ربحانة',[[[8,393,190,422],'ربحانة ✅']]],
+         [3.3,6,'السعر وصل الهدف الأول','3773.76 🎯',[[[308,562,435,588],'الدخول'],[[310,742,412,771],'هدف ١ ✓']]]]},
+ {a:13.5,b:19.5,src:'assets/stats.png',cam:[[0,170,760,2.6],[6,170,770,2.8]],pct:true,
+  beats:[[0.3,6,'٤ صفقات رابحة من ٥ اليوم','نسبة نجاح ٨٠٪ لهذا اليوم',[[[12,755,300,792],'٤ من ٥ ✓']]]]},
+ {a:19.5,b:23.5,src:'assets/mt5a.png',cam:[[0,200,610,2.6],[4,200,610,2.85]],
+  beats:[[0.3,4,'الصفقة على المنصة بالأخضر','SELL 5 • +1891.50 USC',[[[2,598,224,630],'+1891.50 USC']]]]},
+ {a:23.5,b:27.5,src:'assets/mt5b.png',cam:[[0,220,470,2.3],[4,200,420,2.6]],
+  beats:[[0.3,4,'وصفقة ثانية بالأخضر','SELL 2 • +813.00 USC',[[[2,370,206,402],'+813.00 USC']]]]}
+];
+const OUT=27.5; window.DUR=OUT+6.5;
+function camAt(c,lt){let i=0;while(i<c.length-2&&lt>c[i+1][0])i++;const a=c[i],b=c[Math.min(i+1,c.length-1)];const k=eio(p(lt,a[0],b[0]));return[a[1]+(b[1]-a[1])*k,a[2]+(b[2]-a[2])*k,a[3]+(b[3]-a[3])*k];}
+let C;
+function toS(r,pad=10){const[cx,cy,z]=C;return{x:540+(r[0]-cx)*z-pad,y:VIEW_CY+(r[1]-cy)*z-pad,w:(r[2]-r[0])*z+2*pad,h:(r[3]-r[1])*z+2*pad};}
+const img=$('img');
+window.render=async function(t){
+  const sc=SC.find(s=>t>=s.a&&t<s.b)||(t<SC[0].a?SC[0]:SC[SC.length-1]);
+  const lt=t-sc.a;
+  const src=sc.seq?`assets/seq/r${String(clamp(Math.floor(lt*30)+1,1,120)).padStart(3,'0')}.jpg`:sc.src;
+  if(!img.src.endsWith(src)){img.src=src;await img.decode().catch(()=>{});}
+  C=camAt(sc.cam,lt);const[cx,cy,z]=C;
+  $('cam').style.transform=`translate(${540-cx*z}px,${VIEW_CY-cy*z}px) scale(${z})`;
+  const bt=sc.beats.find(b=>lt>=b[0]&&lt<b[1]);
+  let d='M0 0H1080V1920H0Z';
+  [0,1].forEach(i=>{$('hl'+i).style.opacity=0;$('tg'+i).style.opacity=0;});
+  if(bt){
+    const fi=eo(p(lt,bt[0],bt[0]+.45)),fo=1-p(lt,bt[1]-.25,bt[1]),op=fi*fo;
+    $('capT').textContent=bt[2];$('capS').textContent=bt[3];
+    $('cap').style.opacity=op;$('cap').style.transform=`translateY(${(1-fi)*40}px)`;
+    bt[4].forEach((h,i)=>{const s=toS(h[0]);d+=`M${s.x} ${s.y}h${s.w}v${s.h}h${-s.w}Z`;
+      const k=back(p(lt,bt[0]+.25+i*.4,bt[0]+.85+i*.4)),ko=clamp(k)*fo;
+      Object.assign($('hl'+i).style,{left:s.x+'px',top:s.y+'px',width:s.w+'px',height:s.h+'px',opacity:ko});
+      const g=$('tg'+i);g.textContent=h[1];const w=g.offsetWidth,gh=g.offsetHeight;
+      let x=clamp(s.x+s.w/2-w/2,24,1080-w-24),y=s.y-gh-18; if(y<150)y=s.y+s.h+18;
+      Object.assign(g.style,{left:x+'px',top:y+'px',opacity:ko,transform:`scale(${.6+.4*k})`});});
+    $('dim').style.clipPath=`path(evenodd,'${d}')`;$('dim').style.opacity=bt[4].length?.55*op:0;
+  } else {$('cap').style.opacity=0;$('dim').style.opacity=0;}
+  // 80% counter on stats scene
+  if(sc.pct){const k=eo(p(lt,1.2,2.6)),o=p(lt,1.1,1.5)*(1-p(lt,5.6,6));$('pct').style.opacity=o;$('pct').textContent=Math.round(80*k)+'%';$('pct').style.transform=`scale(${.8+.2*k})`;}
+  else $('pct').style.opacity=0;
+  // flash on scene cuts
+  let fl=0;SC.forEach(s=>{fl=Math.max(fl,1-Math.abs(t-s.a)/.15);});$('flash').style.opacity=clamp(fl)*.55*(t>4);
+  $('dot').style.opacity=.45+.55*(.5+.5*Math.sin(t*6));
+  // intro
+  $('intro').style.opacity=1-p(t,3.1,3.6);
+  let k=back(p(t,.1,1.1));$('i1').style.opacity=clamp(k);$('i1').style.transform=`scale(${.75+.25*k})`;
+  rise($('i2'),t,1);$('iline').style.width=(380*eo(p(t,1.1,2.1)))+'px';
+  $('isweep').style.left=(-450+2100*eio(p(t,1,3)))+'px';
+  // outro
+  $('outro').style.opacity=p(t,OUT-.3,OUT+.3);
+  rise($('o1'),t,OUT+.3);rise($('o2'),t,OUT+.9);
+  let c=back(p(t,OUT+1.4,OUT+2.3));$('o3').style.opacity=clamp(c);
+  $('o3').style.transform=`scale(${(.6+.4*c)*(1+.035*Math.sin((t-OUT)*5)*(t>OUT+2.3))})`;
+  rise($('o4'),t,OUT+2.1);
+  $('osweep').style.left=(-450+2100*eio(p(t,OUT+2.4,OUT+4.4)))+'px';
+};
+render(0);
+</script>
+</body>
+</html>
