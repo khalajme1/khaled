@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="ar" dir="ltr">
+<head>
+<meta charset="utf-8">
+<style>
+@font-face{font-family:Cairo;font-weight:400;src:url(assets/cairo-arabic-400-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:Cairo;font-weight:700;src:url(assets/cairo-arabic-700-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:Cairo;font-weight:900;src:url(assets/cairo-arabic-900-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:Cairo;font-weight:400;src:url(assets/cairo-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+2022}
+@font-face{font-family:Cairo;font-weight:700;src:url(assets/cairo-latin-700-normal.woff2);unicode-range:U+0000-00FF,U+2022}
+@font-face{font-family:Cairo;font-weight:900;src:url(assets/cairo-latin-900-normal.woff2);unicode-range:U+0000-00FF,U+2022}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#070604;font-family:Cairo,sans-serif;color:#fff}
+.full{position:absolute;inset:0;overflow:hidden}
+.rtl{direction:rtl}
+.gold{background:linear-gradient(180deg,#fff1b8 0%,#f2cf62 40%,#c9971f 75%,#f5d77a 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.dark{background:radial-gradient(1100px 900px at 50% 40%,#2a2108 0%,#120e04 45%,#050403 100%)}
+#cam{position:absolute;left:0;top:0;width:576px;height:1280px;transform-origin:0 0}
+#cam img{width:576px;height:1280px;display:block}
+.hl{position:absolute;border:5px solid #f2cf62;border-radius:14px;box-shadow:0 0 40px rgba(242,207,98,.8);opacity:0}
+.hl2{position:absolute;border:5px solid #f2cf62;border-radius:14px;box-shadow:0 0 40px rgba(242,207,98,.8);opacity:0}
+.tag{position:absolute;direction:rtl;white-space:nowrap;padding:8px 26px;border-radius:999px;font-weight:900;font-size:42px;color:#1a1203;background:linear-gradient(180deg,#ffe48a,#d9a72a);box-shadow:0 10px 30px rgba(0,0,0,.6);opacity:0}
+.tag.red{background:linear-gradient(180deg,#ff8a7a,#e0453a);color:#fff}
+.tag.green{background:linear-gradient(180deg,#7ff0d0,#1fa88a);color:#04221b}
+.panel{position:absolute;left:0;right:0;bottom:0;height:520px;background:linear-gradient(180deg,rgba(7,6,4,0),rgba(7,6,4,.92) 26%,#070604 60%)}
+.cap{position:absolute;left:60px;right:60px;bottom:120px;direction:rtl;text-align:center;opacity:0}
+.step{display:inline-block;padding:6px 28px;border-radius:999px;border:2px solid #e3b94a;color:#f5d77a;font-weight:700;font-size:36px;margin-bottom:14px}
+.ct{font-weight:900;font-size:66px;line-height:1.3}
+.cs{font-weight:700;font-size:44px;line-height:1.45;color:#e8dcc0;margin-top:10px}
+.top{position:absolute;top:60px;left:0;right:0;text-align:center;direction:rtl}
+.chip{display:inline-flex;align-items:center;gap:16px;padding:10px 34px;border-radius:999px;background:rgba(10,8,3,.85);border:2px solid #e3b94a;font-weight:700;font-size:38px;color:#f5d77a}
+.card{position:absolute;left:70px;right:70px;direction:rtl}
+.li{display:flex;gap:26px;align-items:flex-start;margin:0 0 46px;opacity:0}
+.num{flex:0 0 96px;height:96px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:50px;color:#1a1203;background:linear-gradient(180deg,#ffe48a,#d9a72a)}
+.num.w{background:linear-gradient(180deg,#ff8a7a,#e0453a);color:#fff}
+.lt{font-weight:900;font-size:52px;line-height:1.3}
+.ls{font-weight:400;font-size:40px;color:#d9ccb0;line-height:1.4}
+.disc{position:absolute;left:0;right:0;bottom:28px;text-align:center;direction:rtl;font-size:27px;color:rgba(255,255,255,.7)}
+.line{height:6px;margin:0 auto;border-radius:3px;background:linear-gradient(90deg,#c9971f,#fff1b8,#c9971f)}
+</style>
+</head>
+<body>
+<div id="chart" class="full">
+  <div id="cam"><img src="assets/chart.png"><div style="position:absolute;left:0;top:0;width:576px;height:56px;background:#000"></div></div>
+  <div id="dim" style="position:absolute;inset:0;background:#000;opacity:0"></div>
+  <div class="hl" id="hlA"></div>
+  <div class="hl2" id="hlB"></div>
+  <div class="hl2" id="hlC"></div>
+  <div class="tag" id="tagA"></div>
+  <div class="tag" id="tagB"></div>
+  <div class="tag" id="tagC"></div>
+  <div class="top"><span class="chip">شرح الإشارات • XAUUSD • M5</span></div>
+  <div class="panel"></div>
+  <div class="cap" id="cap"><div class="step" id="capStep"></div><div class="ct" id="capT"></div><div class="cs" id="capS"></div></div>
+</div>
+
+<div id="intro" class="full dark">
+  <div class="rtl" id="i1" style="position:absolute;left:0;right:0;top:600px;text-align:center">
+    <div style="font-weight:900;font-size:118px;line-height:1.25">شرح<br><span class="gold">الإشارات والأهداف</span></div>
+  </div>
+  <div class="rtl" id="i2" style="position:absolute;left:0;right:0;top:1000px;text-align:center">
+    <div class="line" id="iline" style="width:0;margin-bottom:34px"></div>
+    <div style="font-weight:700;font-size:54px;color:#e8dcc0">مؤشر Q877 على الذهب</div>
+  </div>
+</div>
+
+<div id="warn" class="full dark">
+  <div class="rtl" id="w0" style="position:absolute;left:0;right:0;top:230px;text-align:center"><div style="font-weight:900;font-size:100px">⚠️ <span class="gold">انتبه</span></div></div>
+  <div class="card" style="top:520px">
+    <div class="li" id="w1"><div class="num w">١</div><div><div class="lt">التعزيز يكبّر الخسارة</div><div class="ls">كل تعزيز صفقة إضافية وهي خسرانة. إذا ضرب الوقف تنقفل كلها مع بعض</div></div></div>
+    <div class="li" id="w2"><div class="num w">٢</div><div><div class="lt">قارن الهدف بالوقف</div><div class="ls">الهدف الأول ٥ دولار والوقف أبعد بكثير. خسارة وحدة ممكن تمسح أرباح عدة صفقات</div></div></div>
+    <div class="li" id="w3"><div class="num w">٣</div><div><div class="lt">انتبه لحجم اللوت</div><div class="ls">بلوت ٢: كل دولار حركة بالذهب = حوالي ٢٠٠ دولار ربح أو خسارة</div></div></div>
+    <div class="li" id="w4"><div class="num w">٤</div><div><div class="lt">جرّب على حساب تجريبي أول</div><div class="ls">احكم على المؤشر من نتائج أسابيع، مو يوم واحد</div></div></div>
+  </div>
+</div>
+
+<div id="sum" class="full dark">
+  <div class="rtl" id="s0" style="position:absolute;left:0;right:0;top:250px;text-align:center"><div style="font-weight:900;font-size:96px" class="gold">الخلاصة</div></div>
+  <div class="card" style="top:520px">
+    <div class="li" id="s1"><div class="num">١</div><div><div class="lt">الاتجاه</div><div class="ls">الموجة هابطة ← ندوّر بيع</div></div></div>
+    <div class="li" id="s2"><div class="num">٢</div><div><div class="lt">الدخول</div><div class="ls">بيع عند 3778.76</div></div></div>
+    <div class="li" id="s3"><div class="num">٣</div><div><div class="lt">الأهداف</div><div class="ls">الأول 3773.76 ثم الثاني 3770.76</div></div></div>
+    <div class="li" id="s4"><div class="num">٤</div><div><div class="lt">التعزيز والوقف</div><div class="ls">تعزيز كل ٣ دولار ضدك • الوقف يقفل الكل</div></div></div>
+  </div>
+</div>
+
+<div class="disc">التداول ينطوي على مخاطر عالية • هذا شرح تعليمي وليس توصية</div>
+
+<script>
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const p=(t,a,b)=>clamp((t-a)/(b-a));
+const eo=x=>1-Math.pow(1-x,3);
+const eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const back=x=>{const c=1.6;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const $=id=>document.getElementById(id);
+function rise(el,t,a,d=.6,dist=50){const k=eo(p(t,a,a+d));el.style.opacity=k;el.style.transform=`translateY(${(1-k)*dist}px)`;}
+
+// Image-space rects [x1,y1,x2,y2] (source frame 576x1280)
+const R={
+  wave:[192,118,372,154], supply:[135,161,445,198], demand:[110,206,458,246],
+  entry:[322,608,455,642], price:[385,680,572,734],
+  t1:[322,771,433,805], t2:[322,868,433,902],
+  z2:[327,510,435,544], z3:[322,413,435,447], z4:[322,315,435,349], stop:[326,219,375,250],
+  win:[18,453,198,487]
+};
+// Camera keyframes: time, center x, center y, zoom (screen px per image px)
+const CAM=[
+  [0,288,600,1.9],[6.5,288,600,1.9],
+  [7.6,280,200,3.3],[14.5,280,200,3.3],
+  [15.6,360,640,3.0],[20.5,360,640,3.0],
+  [21.6,380,760,2.6],[28.5,380,760,2.6],
+  [29.6,380,420,2.3],[37.5,380,420,2.3],
+  [38.6,300,560,1.9],[44,300,560,1.9]
+];
+const VIEW_CY=800; // screen y where camera centre is placed (above caption panel)
+function cam(t){
+  let i=0; while(i<CAM.length-2&&t>CAM[i+1][0]) i++;
+  const a=CAM[i],b=CAM[i+1],k=eio(p(t,a[0],b[0]));
+  return [a[1]+(b[1]-a[1])*k,a[2]+(b[2]-a[2])*k,a[3]+(b[3]-a[3])*k];
+}
+let C;
+function toScreen(r,pad=10){const[cx,cy,z]=C;return{x:540+(r[0]-cx)*z-pad,y:VIEW_CY+(r[1]-cy)*z-pad,w:(r[2]-r[0])*z+2*pad,h:(r[3]-r[1])*z+2*pad};}
+function box(id,r,op){const el=$(id);if(!r||op<=0){el.style.opacity=0;return;}const s=toScreen(r);Object.assign(el.style,{left:s.x+'px',top:s.y+'px',width:s.w+'px',height:s.h+'px',opacity:op});}
+function tag(id,r,txt,cls,op,side='above'){const el=$(id);if(!r||op<=0){el.style.opacity=0;return;}const s=toScreen(r);el.textContent=txt;el.className='tag '+(cls||'');
+  const w=el.offsetWidth,h=el.offsetHeight;let x=s.x+s.w/2-w/2,y=side==='above'?s.y-h-18:side==='below'?s.y+s.h+18:s.y+s.h/2-h/2;
+  if(side==='left'){x=s.x-w-22;}
+  x=clamp(x,24,1080-w-24);Object.assign(el.style,{left:x+'px',top:y+'px',opacity:op,transform:`scale(${.85+.15*op})`});}
+
+// Beats: [start,end, step, title, sub, highlights...]
+const BEATS=[
+  [3.6,7.4,'الصورة كاملة','صفقة بيع على الذهب','فريم ٥ دقائق • خلّنا نفصّلها خطوة بخطوة',[]],
+  [7.8,11.3,'١ • الاتجاه','الموجة الحالية: هابطة','يعني المؤشر يدوّر على فرص بيع',[['wave','هابطة ▼','red']]],
+  [11.3,14.8,'١ • مناطق الارتداد','الأحمر بيع • الأخضر شراء','بيع من قاع البوكس الأحمر، شراء من قمة الأخضر',[['supply','Supply','red','above'],['demand','Demand','green','below']]],
+  [15.8,20.8,'٢ • الدخول','بيع عند 3778.76','هذا السعر اللي تفتح منه الصفقة',[['entry','الدخول','', 'below']]],
+  [21.8,25.3,'٣ • الأهداف','تحت سعر الدخول','لأنها بيع: تربح إذا السعر نزل',[['t1','هدف ١ • +٥ دولار','green','left'],['t2','هدف ٢ • +٨ دولار','green','left']]],
+  [25.3,28.8,'٣ • الأهداف','اقفل جزء عند هدف ١','وخلّ الباقي يكمّل لهدف ٢',[['t1','✓ اقفل جزء','green','left'],['t2','الباقي هنا','green','left']]],
+  [29.8,33.8,'٤ • التعزيز','صفقة إضافية كل ٣ دولار ضدك','عشان ينزل متوسط سعر الدخول',[['z2','تعزيز ٢','red','left'],['z3','تعزيز ٣','red','left'],['z4','تعزيز ٤','red','left']]],
+  [33.8,37.8,'٤ • الوقف','الوقف فوق كل التعزيزات','إذا وصله السعر تنقفل كل الصفقات',[['stop','الوقف','red','left']]],
+  [38.8,43.6,'تذكير','الصفقة هذي قفلت رابحة ✅','بس مو كل صفقة كذا… شوف التحذيرات',[['win','ربحانة ✅','green','below']]]
+];
+window.DUR=62;
+window.render=function(t){
+  C=cam(t); const[cx,cy,z]=C;
+  $('cam').style.transform=`translate(${540-cx*z}px,${VIEW_CY-cy*z}px) scale(${z})`;
+  const beat=BEATS.find(b=>t>=b[0]&&t<b[1]);
+  const ids=[['hlA','tagA'],['hlB','tagB'],['hlC','tagC']];
+  if(beat){
+    const fi=eo(p(t,beat[0],beat[0]+.5)), fo=1-p(t,beat[1]-.25,beat[1]), op=fi*fo;
+    $('capStep').textContent=beat[2];$('capT').textContent=beat[3];$('capS').textContent=beat[4];
+    $('cap').style.opacity=op;$('cap').style.transform=`translateY(${(1-fi)*40}px)`;
+    // first highlight uses spotlight; others plain
+    ids.forEach(([h,g],i)=>{const hl=beat[5][i];
+      if(!hl){box(h,null,0);tag(g,null,'','',0);return;}
+      const k=eo(p(t,beat[0]+.2+i*.35,beat[0]+.7+i*.35))*fo;
+      box(h,R[hl[0]],k); tag(g,R[hl[0]],hl[1],hl[2],k,hl[3]||'above');});
+    // spotlight only when highlights exist
+    let d='M0 0H1080V1920H0Z';beat[5].forEach(hl=>{const r=toScreen(R[hl[0]]);d+=`M${r.x} ${r.y}h${r.w}v${r.h}h${-r.w}Z`;});
+    $('dim').style.clipPath=`path(evenodd,'${d}')`;$('dim').style.opacity=beat[5].length?.6*op:0;
+  } else { $('dim').style.opacity=0; $('cap').style.opacity=0; ids.forEach(([h,g])=>{box(h,null,0);tag(g,null,'','',0);}); }
+
+  // intro
+  $('intro').style.opacity=1-p(t,3.1,3.7);
+  let k=back(p(t,.1,1.1)); $('i1').style.opacity=clamp(k); $('i1').style.transform=`scale(${.75+.25*k})`;
+  rise($('i2'),t,.9); $('iline').style.width=(380*eo(p(t,1,2)))+'px';
+  // warnings 44 - 54
+  $('warn').style.opacity=p(t,43.6,44.2)*(1-p(t,53.6,54.2));
+  rise($('w0'),t,44.2); ['w1','w2','w3','w4'].forEach((id,i)=>rise($(id),t,45+i*1.7));
+  // summary 54 - 62
+  $('sum').style.opacity=p(t,53.6,54.2);
+  rise($('s0'),t,54.2); ['s1','s2','s3','s4'].forEach((id,i)=>rise($(id),t,54.8+i*.8));
+  document.body.style.opacity=1-p(t,61.4,62);
+};
+render(0);
+</script>
+</body>
+</html>
